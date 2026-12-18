@@ -75,7 +75,7 @@
     font-size:11px;
   }
   th,td{
-    padding:6px 4px;
+    padding:6px 3px;
     border-bottom:1px solid var(--line);
     text-align:center;
     white-space:nowrap;
@@ -86,7 +86,7 @@
     position:sticky;top:0;z-index:2;
     background:#f0f2f5;
     font-weight:650;
-    font-size:11px;
+    font-size:10.5px;
     line-height:1.15;
   }
   th:first-child,td:first-child{
@@ -102,7 +102,7 @@
   thead th:first-child{z-index:3;background:#f0f2f5;width:22%}
   tbody tr:last-child td{border-bottom:0}
 
-  .d{display:block;font-size:12px;font-weight:650}
+  .d{display:block;font-size:11.5px;font-weight:650}
   .m{display:block;font-size:9px;font-weight:500;color:var(--mut);text-transform:lowercase}
 
   .ev{color:var(--ev);background:var(--ev-bg);font-weight:600}
@@ -125,7 +125,6 @@
     box-shadow:0 2px 10px rgba(20,30,50,.03);
     display:flex;flex-direction:column;
   }
-  .plate.wide{grid-column:1/-1}
   .plate-head{
     display:flex;flex-wrap:wrap;align-items:baseline;
     justify-content:space-between;gap:8px;margin-bottom:12px;
@@ -159,12 +158,6 @@
   .plate li{margin:3px 0}
   .plate .note{color:var(--mut);font-size:13px;margin:10px 0 0}
 
-  /* подразделы внутри широкой плашки Яндекса */
-  .subsec{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line)}
-  .subsec:first-of-type{margin-top:0;padding-top:0;border-top:0}
-  .subsec h4{margin:0 0 8px;font-size:14px;font-weight:650;color:var(--txt)}
-  .subsec ul{font-size:13.5px}
-
   footer{margin-top:28px;color:var(--mut);font-size:13px}
 
   @media (max-width:640px){
@@ -172,8 +165,8 @@
     h2{font-size:19px}
     .wrap{padding-top:20px}
     .plates-grid{grid-template-columns:1fr}
-    th:first-child,td:first-child,thead th:first-child{width:30%}
-    table{font-size:10.5px}
+    th:first-child,td:first-child,thead th:first-child{width:28%}
+    table{font-size:10px}
     th,td{padding:5px 2px}
   }
 </style>
@@ -187,12 +180,12 @@
   </nav>
 
   <h1>График курьерских служб</h1>
-  <p class="sub">Новый год · 29.12.2026 — 11.01.2027</p>
+  <p class="sub">Новый год · 29.12.2026 — 11.01.2027 · забор груза и возвраты</p>
 
   <div class="legend">
-    <span><i class="dot ev"></i> Ключевая дата / событие</span>
-    <span><i class="dot work"></i> Работа в обычном режиме</span>
-    <span><i class="dot off"></i> Не работает / забор не осуществляется</span>
+    <span><i class="dot ev"></i> Ключевая дата / сокращённый режим</span>
+    <span><i class="dot work"></i> Рабочий день / обычный режим</span>
+    <span><i class="dot off"></i> Выходной / забора нет</span>
     <span><i class="dot na"></i> — в сообщении не указано</span>
   </div>
 
@@ -202,24 +195,36 @@
       <thead>
         <tr>
           <th>Служба / направление</th>
+          <th><span class="d">29</span><span class="m">дек</span></th>
           <th><span class="d">30</span><span class="m">дек</span></th>
           <th><span class="d">31</span><span class="m">дек</span></th>
           <th><span class="d">01</span><span class="m">янв</span></th>
           <th><span class="d">02</span><span class="m">янв</span></th>
+          <th><span class="d">03</span><span class="m">янв</span></th>
           <th><span class="d">04</span><span class="m">янв</span></th>
+          <th><span class="d">05</span><span class="m">янв</span></th>
           <th><span class="d">06</span><span class="m">янв</span></th>
           <th><span class="d">07</span><span class="m">янв</span></th>
+          <th><span class="d">08</span><span class="m">янв</span></th>
+          <th><span class="d">09</span><span class="m">янв</span></th>
+          <th><span class="d">10</span><span class="m">янв</span></th>
           <th><span class="d">11</span><span class="m">янв</span></th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td>КС Далли</td>
+          <td class="na">—</td>
           <td class="ev" title="последний забор в этом году">посл. забор</td>
-          <td class="ev" title="работают на доставку по Москве до 16:00">до 16:00</td>
+          <td class="ev" title="доставка по Москве до 16:00">до 16:00</td>
           <td class="na">—</td>
           <td class="na">—</td>
-          <td class="work" title="возвращаются к работе и заборам">возврат к работе</td>
+          <td class="na">—</td>
+          <td class="work" title="возвращаются к работе и заборам">возврат</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
           <td class="na">—</td>
           <td class="na">—</td>
           <td class="na">—</td>
@@ -227,17 +232,26 @@
         <tr>
           <td>КС 5Пост</td>
           <td class="na">—</td>
+          <td class="na">—</td>
           <td class="off" title="забор заказов со склада не осуществляется">забор нет</td>
           <td class="off" title="забор заказов со склада не осуществляется">забор нет</td>
           <td class="na">—</td>
           <td class="na">—</td>
           <td class="na">—</td>
           <td class="na">—</td>
-          <td class="work" title="возвраты в стандартном графике">возвраты по графику</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+          <td class="work" title="возвраты в стандартном графике">возвраты</td>
         </tr>
         <tr>
           <td>Магнит Пост</td>
+          <td class="na">—</td>
           <td class="ev" title="последний забор">посл. забор</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
           <td class="na">—</td>
           <td class="na">—</td>
           <td class="na">—</td>
@@ -245,9 +259,30 @@
           <td class="ev" title="первый забор в новом году">первый забор</td>
           <td class="na">—</td>
           <td class="na">—</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+        </tr>
+        <tr>
+          <td>Почта России</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+          <td class="work" title="рабочий день">Раб</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="work" title="рабочий день">Раб</td>
+          <td class="work" title="рабочий день">Раб</td>
+          <td class="work" title="рабочий день">Раб</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="work" title="рабочий день">Раб</td>
+          <td class="work" title="рабочий день">Раб</td>
+          <td class="work" title="рабочий день">Раб</td>
+          <td class="na">—</td>
         </tr>
         <tr>
           <td>Яндекс · курьерский забор</td>
+          <td class="na">—</td>
           <td class="ev" title="последний день в этом году">посл. день</td>
           <td class="na">—</td>
           <td class="na">—</td>
@@ -256,61 +291,45 @@
           <td class="na">—</td>
           <td class="na">—</td>
           <td class="na">—</td>
-        </tr>
-        <tr>
-          <td>Яндекс · самопривоз / возврат со склада</td>
           <td class="na">—</td>
-          <td class="ev" title="до 18:30">до 18:30</td>
-          <td class="ev" title="с 12:00">с 12:00</td>
-          <td class="work" title="обычный режим">обычный</td>
           <td class="na">—</td>
           <td class="na">—</td>
           <td class="na">—</td>
           <td class="na">—</td>
         </tr>
         <tr>
-          <td>Яндекс · ЕВСЦ</td>
-          <td class="ev" title="последняя приёмка до 20:00">приёмка до 20:00</td>
-          <td class="off" title="вход закрыт">вход закрыт</td>
-          <td class="off" title="вход закрыт">вход закрыт</td>
+          <td>Яндекс · забор с ЕВСЦ</td>
+          <td class="na">—</td>
+          <td class="ev" title="последняя приёмка до 20:00">приёмка</td>
+          <td class="off" title="вход закрыт">закрыт</td>
+          <td class="off" title="вход закрыт">закрыт</td>
           <td class="work" title="возобновление работы с 08:00">с 08:00</td>
           <td class="na">—</td>
           <td class="na">—</td>
           <td class="na">—</td>
           <td class="na">—</td>
-        </tr>
-        <tr>
-          <td>Яндекс · ПВЗ</td>
           <td class="na">—</td>
-          <td class="ev" title="до 19:00">до 19:00</td>
-          <td class="off" title="нерабочий день">нерабочий</td>
-          <td class="work" title="обычный режим">обычный</td>
-          <td class="na">—</td>
-          <td class="na">—</td>
-          <td class="ev" title="до 20:00">до 20:00</td>
-          <td class="na">—</td>
-        </tr>
-        <tr>
-          <td>Яндекс · доставка до двери</td>
-          <td class="na">—</td>
-          <td class="ev" title="до 16:00">до 16:00</td>
-          <td class="off" title="нерабочий день">нерабочий</td>
-          <td class="work" title="обычный режим">обычный</td>
           <td class="na">—</td>
           <td class="na">—</td>
           <td class="na">—</td>
           <td class="na">—</td>
         </tr>
         <tr>
-          <td>Яндекс · возврат курьером на склады</td>
+          <td>Яндекс · возврат курьером</td>
+          <td class="na">—</td>
           <td class="ev" title="последний день доставки возвратов на склады клиентов">посл. день</td>
           <td class="na">—</td>
           <td class="na">—</td>
-          <td class="ev" title="первый день, когда возвраты можно забрать на сортировочных центрах">забор на СЦ</td>
-          <td class="ev" title="для клиентов, подтвердивших готовность приёма в праздники">для подтвердивших</td>
+          <td class="ev" title="первый день, когда возвраты можно забрать на сортировочных центрах">на СЦ</td>
+          <td class="na">—</td>
+          <td class="ev" title="для клиентов, подтвердивших готовность приёма в праздники">по заявке</td>
           <td class="na">—</td>
           <td class="na">—</td>
-          <td class="work" title="возврат в обычном режиме для всех клиентов">обычный для всех</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+          <td class="work" title="возврат в обычном режиме для всех клиентов">обычный</td>
         </tr>
       </tbody>
     </table>
@@ -328,12 +347,12 @@
       </div>
       <div class="chip-row">
         <span class="chip ev" title="последний забор в этом году">30.12 · посл. забор</span>
-        <span class="chip ev" title="работают на доставку по Москве до 16:00">31.12 · до 16:00</span>
+        <span class="chip ev" title="доставка по Москве до 16:00">31.12 · до 16:00</span>
         <span class="chip work" title="возвращаются к работе и заборам">04.01 · возврат</span>
       </div>
       <ul>
         <li>30.12.26 — последний забор в этом году</li>
-        <li>31.12.26 — работают на доставку по Москве до 16:00</li>
+        <li>31.12.26 — доставка по Москве до 16:00</li>
         <li>с 04.01.27 — возвращаются к работе и заборам</li>
       </ul>
     </article>
@@ -372,103 +391,62 @@
       </ul>
     </article>
 
-    <!-- Яндекс (широкая плашка) -->
-    <article class="plate wide">
+    <!-- Почта России -->
+    <article class="plate">
+      <div class="plate-head">
+        <h3>Почта России</h3>
+        <span class="plate-tag">Работают: 31.12, 04–06, 08–10.01</span>
+      </div>
+      <div class="chip-row">
+        <span class="chip work" title="31.12.2026 — рабочий день">31.12 · Раб</span>
+        <span class="chip off" title="01.01.2027 — выходной">01.01 · Вых</span>
+        <span class="chip off" title="02.01.2027 — выходной">02.01 · Вых</span>
+        <span class="chip off" title="03.01.2027 — выходной">03.01 · Вых</span>
+        <span class="chip work" title="04.01.2027 — рабочий день">04.01 · Раб</span>
+        <span class="chip work" title="05.01.2027 — рабочий день">05.01 · Раб</span>
+        <span class="chip work" title="06.01.2027 — рабочий день">06.01 · Раб</span>
+        <span class="chip off" title="07.01.2027 — выходной">07.01 · Вых</span>
+        <span class="chip work" title="08.01.2027 — рабочий день">08.01 · Раб</span>
+        <span class="chip work" title="09.01.2027 — рабочий день">09.01 · Раб</span>
+        <span class="chip work" title="10.01.2027 — рабочий день">10.01 · Раб</span>
+      </div>
+      <ul>
+        <li>31.12.2026 — рабочий день</li>
+        <li>01.01–03.01.2027 — выходные</li>
+        <li>04.01–06.01.2027 — рабочие дни</li>
+        <li>07.01.2027 — выходной</li>
+        <li>08.01–10.01.2027 — рабочие дни</li>
+      </ul>
+      <p class="note">29–30.12 и 11.01 в сообщении не указаны.</p>
+    </article>
+
+    <!-- Яндекс -->
+    <article class="plate">
       <div class="plate-head">
         <h3>Яндекс</h3>
-        <span class="plate-tag">Курьер приезжает в Томилино, он же привозит возвраты</span>
+        <span class="plate-tag ev">Забор: 30.12 → 02.01</span>
       </div>
-
-      <div class="subsec">
-        <h4>Курьерский забор</h4>
-        <div class="chip-row">
-          <span class="chip ev" title="последний день в этом году">30.12 · посл. день</span>
-          <span class="chip ev" title="первый день приёма отгрузок в новом году">02.01 · первый день</span>
-        </div>
-        <ul>
-          <li>30.12 — последний день в этом году</li>
-          <li>02.01 — первый день приёма отгрузок в новом году</li>
-        </ul>
+      <div class="chip-row">
+        <span class="chip ev" title="последний день курьерского забора в этом году">30.12 · посл. забор</span>
+        <span class="chip ev" title="первый день приёма отгрузок в новом году">02.01 · первый забор</span>
+        <span class="chip ev" title="забор с ЕВСЦ: последняя приёмка 30.12 до 20:00">30.12 · ЕВСЦ до 20:00</span>
+        <span class="chip off" title="вход на ЕВСЦ закрыт 31.12–01.01">31.12–01.01 · ЕВСЦ закрыт</span>
+        <span class="chip work" title="ЕВСЦ возобновляет работу 02.01 с 08:00">02.01 · ЕВСЦ с 08:00</span>
       </div>
-
-      <div class="subsec">
-        <h4>Самопривоз на склады</h4>
-        <div class="chip-row">
-          <span class="chip ev" title="до 18:30">31.12 · до 18:30</span>
-          <span class="chip ev" title="с 12:00">01.01 · с 12:00</span>
-          <span class="chip work" title="обычный режим">02.01 · обычный</span>
-        </div>
-      </div>
-
-      <div class="subsec">
-        <h4>Получение возврата со склада</h4>
-        <div class="chip-row">
-          <span class="chip ev" title="до 18:30">31.12 · до 18:30</span>
-          <span class="chip ev" title="с 12:00">01.01 · с 12:00</span>
-          <span class="chip work" title="обычный режим">02.01 · обычный</span>
-        </div>
-      </div>
-
-      <div class="subsec">
-        <h4>Забор с ЕВСЦ</h4>
-        <div class="chip-row">
-          <span class="chip ev" title="последняя приёмка до 20:00">30.12 · приёмка до 20:00</span>
-          <span class="chip off" title="вход закрыт с 31.12.2026 по 01.01.2027 включительно">31.12–01.01 · вход закрыт</span>
-          <span class="chip work" title="возобновление работы с 08:00">02.01 · с 08:00</span>
-        </div>
-        <ul>
-          <li>вход закрыт с 31.12.2026 по 01.01.2027 включительно</li>
-          <li>последняя приёмка — 30.12.2026 до 20:00</li>
-          <li>возобновление работы — 02.01.2027 с 08:00</li>
-        </ul>
-      </div>
-
-      <div class="subsec">
-        <h4>Работа ПВЗ</h4>
-        <div class="chip-row">
-          <span class="chip ev" title="до 19:00">31.12 · до 19:00</span>
-          <span class="chip off" title="нерабочий день">01.01 · нерабочий</span>
-          <span class="chip work" title="обычный режим">02.01 · обычный</span>
-          <span class="chip ev" title="до 20:00">07.01 · до 20:00</span>
-        </div>
-      </div>
-
-      <div class="subsec">
-        <h4>Курьерская доставка до двери</h4>
-        <div class="chip-row">
-          <span class="chip ev" title="до 16:00">31.12 · до 16:00</span>
-          <span class="chip off" title="нерабочий день">01.01 · нерабочий</span>
-          <span class="chip work" title="обычный режим">02.01 · обычный</span>
-        </div>
-      </div>
-
-      <div class="subsec">
-        <h4>Возврат заказов курьером на склады</h4>
-        <div class="chip-row">
-          <span class="chip ev" title="последний день доставки возвратов на склады клиентов">30.12 · посл. день</span>
-          <span class="chip ev" title="первый день, когда возвраты можно забрать на сортировочных центрах">02.01 · забор на СЦ</span>
-          <span class="chip ev" title="для клиентов, подтвердивших готовность приёма в праздники">04.01 · для подтвердивших</span>
-          <span class="chip work" title="возврат в обычном режиме для всех клиентов">11.01 · обычный для всех</span>
-        </div>
-        <ul>
-          <li>30.12 — последний день перед праздниками, когда курьеры доставляют возвраты на склады клиентов</li>
-          <li>02.01 — первый день в новом году, когда возвраты можно забрать на сортировочных центрах</li>
-          <li>04.01 — возобновляется возврат курьером для клиентов, подтвердивших готовность приёма в праздники</li>
-          <li>11.01 — возврат возобновляется в обычном режиме для всех клиентов</li>
-        </ul>
-        <p class="note">
-          Условие по возвратам 04–11.01: клиенту нужно сообщить об этом и указать рабочий график
-          через форму опроса о работе в праздничные дни до 25 декабря. Если форму не заполнить —
-          курьер не привезёт возвраты даже при наличии заявок на забор. Если возвраты в праздники
-          не нужны — форму заполнять не нужно.
-        </p>
-      </div>
+      <ul>
+        <li>курьерский забор: 30.12 — последний день, 02.01 — первый день приёма отгрузок</li>
+        <li>забор с ЕВСЦ: вход закрыт 31.12–01.01, последняя приёмка 30.12 до 20:00, возобновление 02.01 с 08:00</li>
+        <li>возврат курьером: 30.12 — последний день, 02.01 — забор на сортировочных центрах, 04.01 — для подтвердивших готовность, 11.01 — в обычном режиме для всех</li>
+      </ul>
+      <p class="note">
+        Возвраты 04–11.01 — только для клиентов, заполнивших форму опроса о работе в праздники до 25 декабря.
+      </p>
     </article>
 
   </div>
 
   <footer>
-    Источник: сообщения курьерских служб. Данные по СДЭК, ПЭК, ТопДеливери и Почте России
+    Источник: сообщения курьерских служб. Данные по СДЭК, ПЭК и ТопДеливери
     уточняются — будут добавлены после получения сообщений.
   </footer>
 </div>
