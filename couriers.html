@@ -125,6 +125,10 @@
     box-shadow:0 2px 10px rgba(20,30,50,.03);
     display:flex;flex-direction:column;
   }
+  .plate.empty{
+    border-style:dashed;
+    background:#fcfcfd;
+  }
   .plate-head{
     display:flex;flex-wrap:wrap;align-items:baseline;
     justify-content:space-between;gap:8px;margin-bottom:12px;
@@ -138,6 +142,7 @@
   }
   .plate-tag.off{background:var(--off-bg);color:var(--off)}
   .plate-tag.ev{background:var(--ev-bg);color:var(--ev)}
+  .plate-tag.na{background:var(--na-bg);color:var(--na)}
 
   .chip-row{
     display:flex;flex-wrap:wrap;gap:5px;
@@ -157,6 +162,10 @@
   .plate ul{margin:0;padding-left:18px;font-size:14px}
   .plate li{margin:3px 0}
   .plate .note{color:var(--mut);font-size:13px;margin:10px 0 0}
+  .plate.empty .placeholder{
+    color:var(--mut);font-size:13.5px;font-style:italic;
+    padding:8px 0 2px;
+  }
 
   footer{margin-top:28px;color:var(--mut);font-size:13px}
 
@@ -298,14 +307,12 @@
           <td class="na">—</td>
         </tr>
         <tr>
-          <td>Яндекс · забор с ЕВСЦ</td>
-          <td class="na">—</td>
-          <td class="ev" title="последняя приёмка до 20:00">приёмка</td>
-          <td class="off" title="вход закрыт">закрыт</td>
-          <td class="off" title="вход закрыт">закрыт</td>
-          <td class="work" title="возобновление работы с 08:00">с 08:00</td>
+          <td>Яндекс · самопривоз / возврат со склада</td>
           <td class="na">—</td>
           <td class="na">—</td>
+          <td class="ev" title="до 18:30">до 18:30</td>
+          <td class="ev" title="с 12:00">с 12:00</td>
+          <td class="work" title="обычный режим">обычный</td>
           <td class="na">—</td>
           <td class="na">—</td>
           <td class="na">—</td>
@@ -313,23 +320,8 @@
           <td class="na">—</td>
           <td class="na">—</td>
           <td class="na">—</td>
-        </tr>
-        <tr>
-          <td>Яндекс · возврат курьером</td>
-          <td class="na">—</td>
-          <td class="ev" title="последний день доставки возвратов на склады клиентов">посл. день</td>
           <td class="na">—</td>
           <td class="na">—</td>
-          <td class="ev" title="первый день, когда возвраты можно забрать на сортировочных центрах">на СЦ</td>
-          <td class="na">—</td>
-          <td class="ev" title="для клиентов, подтвердивших готовность приёма в праздники">по заявке</td>
-          <td class="na">—</td>
-          <td class="na">—</td>
-          <td class="na">—</td>
-          <td class="na">—</td>
-          <td class="na">—</td>
-          <td class="na">—</td>
-          <td class="work" title="возврат в обычном режиме для всех клиентов">обычный</td>
         </tr>
       </tbody>
     </table>
@@ -427,20 +419,66 @@
         <span class="plate-tag ev">Забор: 30.12 → 02.01</span>
       </div>
       <div class="chip-row">
-        <span class="chip ev" title="последний день курьерского забора в этом году">30.12 · посл. забор</span>
-        <span class="chip ev" title="первый день приёма отгрузок в новом году">02.01 · первый забор</span>
-        <span class="chip ev" title="забор с ЕВСЦ: последняя приёмка 30.12 до 20:00">30.12 · ЕВСЦ до 20:00</span>
-        <span class="chip off" title="вход на ЕВСЦ закрыт 31.12–01.01">31.12–01.01 · ЕВСЦ закрыт</span>
-        <span class="chip work" title="ЕВСЦ возобновляет работу 02.01 с 08:00">02.01 · ЕВСЦ с 08:00</span>
+        <span class="chip ev" title="курьерский забор — последний день в этом году">30.12 · посл. забор</span>
+        <span class="chip ev" title="курьерский забор — первый день приёма отгрузок в новом году">02.01 · первый забор</span>
+        <span class="chip ev" title="самопривоз и возврат со склада — до 18:30">31.12 · до 18:30</span>
+        <span class="chip ev" title="самопривоз и возврат со склада — с 12:00">01.01 · с 12:00</span>
+        <span class="chip work" title="самопривоз и возврат со склада — обычный режим">02.01 · обычный</span>
       </div>
       <ul>
-        <li>курьерский забор: 30.12 — последний день, 02.01 — первый день приёма отгрузок</li>
-        <li>забор с ЕВСЦ: вход закрыт 31.12–01.01, последняя приёмка 30.12 до 20:00, возобновление 02.01 с 08:00</li>
-        <li>возврат курьером: 30.12 — последний день, 02.01 — забор на сортировочных центрах, 04.01 — для подтвердивших готовность, 11.01 — в обычном режиме для всех</li>
+        <li><strong>Курьерский забор:</strong> 30.12 — последний день в этом году, 02.01 — первый день приёма отгрузок в новом году</li>
+        <li><strong>Самопривоз на склады / возврат со склада:</strong> 31.12 — до 18:30, 01.01 — с 12:00, 02.01 — обычный режим</li>
+        <li><strong>Возврат заказов курьером на склады:</strong> 30.12 — последний день перед праздниками, 02.01 — первый день забора возвратов на сортировочных центрах, 04.01 — возобновляется для клиентов, подтвердивших готовность приёма в праздники, 11.01 — в обычном режиме для всех</li>
       </ul>
       <p class="note">
         Возвраты 04–11.01 — только для клиентов, заполнивших форму опроса о работе в праздники до 25 декабря.
+        Курьер приезжает в Томилино, он же привозит возвраты.
       </p>
+    </article>
+
+    <!-- СДЭК (пусто) -->
+    <article class="plate empty">
+      <div class="plate-head">
+        <h3>СДЭК</h3>
+        <span class="plate-tag na">График уточняется</span>
+      </div>
+      <div class="chip-row">
+        <span class="chip na">31.12</span>
+        <span class="chip na">01.01</span>
+        <span class="chip na">02.01</span>
+        <span class="chip na">07.01</span>
+      </div>
+      <p class="placeholder">Сообщение от службы ещё не получено — данные появятся после уточнения.</p>
+    </article>
+
+    <!-- ПЭК (пусто) -->
+    <article class="plate empty">
+      <div class="plate-head">
+        <h3>ПЭК</h3>
+        <span class="plate-tag na">График уточняется</span>
+      </div>
+      <div class="chip-row">
+        <span class="chip na">31.12</span>
+        <span class="chip na">01.01</span>
+        <span class="chip na">02.01</span>
+        <span class="chip na">07.01</span>
+      </div>
+      <p class="placeholder">Сообщение от службы ещё не получено — данные появятся после уточнения.</p>
+    </article>
+
+    <!-- ТопДеливери (пусто) -->
+    <article class="plate empty">
+      <div class="plate-head">
+        <h3>ТопДеливери</h3>
+        <span class="plate-tag na">График уточняется</span>
+      </div>
+      <div class="chip-row">
+        <span class="chip na">31.12</span>
+        <span class="chip na">01.01</span>
+        <span class="chip na">02.01</span>
+        <span class="chip na">07.01</span>
+      </div>
+      <p class="placeholder">Сообщение от службы ещё не получено — данные появятся после уточнения.</p>
     </article>
 
   </div>
