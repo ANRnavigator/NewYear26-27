@@ -46,7 +46,7 @@
   .dot.normal{background:var(--normal)}
   .dot.na{background:var(--na)}
 
-  /* ---------- таблица ---------- */
+  /* ---------- компактная таблица ---------- */
   .tablewrap{
     overflow-x:auto;
     background:var(--card);
@@ -54,11 +54,26 @@
     border-radius:14px;
     box-shadow:0 2px 10px rgba(20,30,50,.04);
   }
-  table{border-collapse:collapse;width:100%;min-width:1220px;font-size:13px}
-  th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+  table{
+    border-collapse:collapse;
+    width:100%;
+    min-width:0;
+    table-layout:fixed;
+    font-size:12px;
+  }
+  th,td{
+    padding:6px 4px;
+    border-bottom:1px solid var(--line);
+    text-align:center;
+    white-space:nowrap;
+    overflow:hidden;
+  }
   thead th{
     position:sticky;top:0;z-index:2;
-    background:#f0f2f5;font-weight:650;font-size:12px;
+    background:#f0f2f5;
+    font-weight:650;
+    font-size:11px;
+    line-height:1.15;
   }
   th:first-child,td:first-child{
     text-align:left;
@@ -66,11 +81,16 @@
     background:var(--card);
     font-weight:650;
     white-space:normal;
-    min-width:235px;
-    max-width:280px;
+    overflow:visible;
+    padding-left:10px;
+    width:23%;
   }
-  thead th:first-child{z-index:3;background:#f0f2f5}
+  thead th:first-child{z-index:3;background:#f0f2f5;width:23%}
   tbody tr:last-child td{border-bottom:0}
+
+  .d{display:block;font-size:12px;font-weight:650}
+  .m{display:block;font-size:9px;font-weight:500;color:var(--mut);text-transform:lowercase}
+
   .work{color:var(--work);background:var(--work-bg);font-weight:600}
   .off{color:var(--off);background:var(--off-bg);font-weight:600}
   .normal{color:var(--normal);background:var(--normal-bg);font-weight:600}
@@ -129,6 +149,9 @@
     h2{font-size:19px}
     .wrap{padding-top:20px}
     .plates-grid{grid-template-columns:1fr}
+    th:first-child,td:first-child,thead th:first-child{width:30%}
+    table{font-size:11px}
+    th,td{padding:5px 2px}
   }
 </style>
 </head>
@@ -138,11 +161,11 @@
   <p class="sub">Период: 29.12.2026 — 11.01.2027 · сводная таблица и плашки по территориям</p>
 
   <div class="legend">
-    <span><i class="dot work"></i> Рабочий день</span>
-    <span><i class="dot off"></i> Выходной</span>
-    <span><i class="dot normal"></i> Обычный режим без выходных</span>
+    <span><i class="dot work"></i> Раб — рабочий день</span>
+    <span><i class="dot off"></i> Вых — выходной</span>
+    <span><i class="dot normal"></i> Об — обычный режим</span>
     <span><i class="dot na"></i> — в сообщении не указано</span>
-    <span>* состав смен определяет старший территории</span>
+    <span>* состав смен ограниченный</span>
   </div>
 
   <div class="tablewrap">
@@ -150,62 +173,107 @@
       <thead>
         <tr>
           <th>Склад / территория</th>
-          <th>29.12</th><th>30.12</th><th>31.12</th><th>01.01</th>
-          <th>02.01</th><th>03.01</th><th>04.01</th><th>05.01</th>
-          <th>06.01</th><th>07.01</th><th>08.01</th><th>09.01</th>
-          <th>10.01</th><th>11.01</th>
+          <th><span class="d">29</span><span class="m">дек</span></th>
+          <th><span class="d">30</span><span class="m">дек</span></th>
+          <th><span class="d">31</span><span class="m">дек</span></th>
+          <th><span class="d">01</span><span class="m">янв</span></th>
+          <th><span class="d">02</span><span class="m">янв</span></th>
+          <th><span class="d">03</span><span class="m">янв</span></th>
+          <th><span class="d">04</span><span class="m">янв</span></th>
+          <th><span class="d">05</span><span class="m">янв</span></th>
+          <th><span class="d">06</span><span class="m">янв</span></th>
+          <th><span class="d">07</span><span class="m">янв</span></th>
+          <th><span class="d">08</span><span class="m">янв</span></th>
+          <th><span class="d">09</span><span class="m">янв</span></th>
+          <th><span class="d">10</span><span class="m">янв</span></th>
+          <th><span class="d">11</span><span class="m">янв</span></th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td>Кетчерская и все розничные магазины</td>
-          <td class="na">—</td><td class="na">—</td>
-          <td class="work">Рабочий</td><td class="off">Выходной</td>
-          <td class="normal">Обычный</td><td class="normal">Обычный</td>
-          <td class="normal">Обычный</td><td class="normal">Обычный</td>
-          <td class="normal">Обычный</td><td class="normal">Обычный</td>
-          <td class="normal">Обычный</td><td class="normal">Обычный</td>
-          <td class="normal">Обычный</td><td class="normal">Обычный</td>
+          <td class="na" title="не указано">—</td>
+          <td class="na" title="не указано">—</td>
+          <td class="work" title="рабочий день">Раб</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="normal" title="обычный режим">Об</td>
+          <td class="normal" title="обычный режим">Об</td>
+          <td class="normal" title="обычный режим">Об</td>
+          <td class="normal" title="обычный режим">Об</td>
+          <td class="normal" title="обычный режим">Об</td>
+          <td class="normal" title="обычный режим">Об</td>
+          <td class="normal" title="обычный режим">Об</td>
+          <td class="normal" title="обычный режим">Об</td>
+          <td class="normal" title="обычный режим">Об</td>
+          <td class="normal" title="обычный режим">Об</td>
         </tr>
         <tr>
           <td>Машково и Марусино</td>
-          <td class="na">—</td><td class="work">Рабочий*</td>
-          <td class="off">Выходной</td><td class="off">Выходной</td>
-          <td class="off">Выходной</td><td class="off">Выходной</td>
-          <td class="work">Рабочий*</td><td class="work">Рабочий*</td>
-          <td class="off">Выходной</td><td class="off">Выходной</td>
-          <td class="work">Рабочий*</td><td class="work">Рабочий*</td>
-          <td class="work">Рабочий*</td><td class="na">—</td>
+          <td class="na" title="не указано">—</td>
+          <td class="work" title="рабочий день, состав смен ограниченный">Раб*</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="work" title="рабочий день, состав смен ограниченный">Раб*</td>
+          <td class="work" title="рабочий день, состав смен ограниченный">Раб*</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="work" title="рабочий день, состав смен ограниченный">Раб*</td>
+          <td class="work" title="рабочий день, состав смен ограниченный">Раб*</td>
+          <td class="work" title="рабочий день, состав смен ограниченный">Раб*</td>
+          <td class="na" title="не указано">—</td>
         </tr>
         <tr>
           <td>Томилино</td>
-          <td class="work">Рабочий*</td><td class="off">Выходной</td>
-          <td class="off">Выходной</td><td class="off">Выходной</td>
-          <td class="off">Выходной</td><td class="off">Выходной</td>
-          <td class="off">Выходной</td><td class="work">Рабочий*</td>
-          <td class="work">Рабочий*</td><td class="work">Рабочий*</td>
-          <td class="work">Рабочий*</td><td class="work">Рабочий*</td>
-          <td class="work">Рабочий*</td><td class="na">—</td>
+          <td class="work" title="рабочий день, состав смен ограниченный">Раб*</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="work" title="рабочий день, состав смен ограниченный">Раб*</td>
+          <td class="work" title="рабочий день, состав смен ограниченный">Раб*</td>
+          <td class="work" title="рабочий день, состав смен ограниченный">Раб*</td>
+          <td class="work" title="рабочий день, состав смен ограниченный">Раб*</td>
+          <td class="work" title="рабочий день, состав смен ограниченный">Раб*</td>
+          <td class="work" title="рабочий день, состав смен ограниченный">Раб*</td>
+          <td class="na" title="не указано">—</td>
         </tr>
         <tr>
           <td>Люберцы Мегалайт и JTC Октябрьский (Мегалайт)</td>
-          <td class="na">—</td><td class="work">Рабочий*</td>
-          <td class="off">Выходной</td><td class="off">Выходной</td>
-          <td class="off">Выходной</td><td class="off">Выходной</td>
-          <td class="off">Выходной</td><td class="work">Рабочий*</td>
-          <td class="work">Рабочий*</td><td class="work">Рабочий*</td>
-          <td class="work">Рабочий*</td><td class="work">Рабочий*</td>
-          <td class="work">Рабочий*</td><td class="na">—</td>
+          <td class="na" title="не указано">—</td>
+          <td class="work" title="рабочий день, состав смен ограниченный">Раб*</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="work" title="рабочий день, состав смен ограниченный">Раб*</td>
+          <td class="work" title="рабочий день, состав смен ограниченный">Раб*</td>
+          <td class="work" title="рабочий день, состав смен ограниченный">Раб*</td>
+          <td class="work" title="рабочий день, состав смен ограниченный">Раб*</td>
+          <td class="work" title="рабочий день, состав смен ограниченный">Раб*</td>
+          <td class="work" title="рабочий день, состав смен ограниченный">Раб*</td>
+          <td class="na" title="не указано">—</td>
         </tr>
         <tr>
           <td>Варшавка и все остальные оптовые территории</td>
-          <td class="na">—</td><td class="na">—</td>
-          <td class="off">Выходной</td><td class="off">Выходной</td>
-          <td class="off">Выходной</td><td class="off">Выходной</td>
-          <td class="off">Выходной</td><td class="off">Выходной</td>
-          <td class="off">Выходной</td><td class="off">Выходной</td>
-          <td class="off">Выходной</td><td class="off">Выходной</td>
-          <td class="off">Выходной</td><td class="na">—</td>
+          <td class="na" title="не указано">—</td>
+          <td class="na" title="не указано">—</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="off" title="выходной">Вых</td>
+          <td class="na" title="не указано">—</td>
         </tr>
       </tbody>
     </table>
@@ -253,18 +321,18 @@
       </div>
       <div class="chip-row">
         <span class="chip na" title="29.12 — не указано">29.12</span>
-        <span class="chip work" title="30.12 — рабочий день*">30.12</span>
+        <span class="chip work" title="30.12 — рабочий день, состав смен ограниченный">30.12</span>
         <span class="chip off" title="31.12 — выходной">31.12</span>
         <span class="chip off" title="01.01 — выходной">01.01</span>
         <span class="chip off" title="02.01 — выходной">02.01</span>
         <span class="chip off" title="03.01 — выходной">03.01</span>
-        <span class="chip work" title="04.01 — рабочий день*">04.01</span>
-        <span class="chip work" title="05.01 — рабочий день*">05.01</span>
+        <span class="chip work" title="04.01 — рабочий день, состав смен ограниченный">04.01</span>
+        <span class="chip work" title="05.01 — рабочий день, состав смен ограниченный">05.01</span>
         <span class="chip off" title="06.01 — выходной">06.01</span>
         <span class="chip off" title="07.01 — выходной">07.01</span>
-        <span class="chip work" title="08.01 — рабочий день*">08.01</span>
-        <span class="chip work" title="09.01 — рабочий день*">09.01</span>
-        <span class="chip work" title="10.01 — рабочий день*">10.01</span>
+        <span class="chip work" title="08.01 — рабочий день, состав смен ограниченный">08.01</span>
+        <span class="chip work" title="09.01 — рабочий день, состав смен ограниченный">09.01</span>
+        <span class="chip work" title="10.01 — рабочий день, состав смен ограниченный">10.01</span>
         <span class="chip na" title="11.01 — не указано">11.01</span>
       </div>
       <ul>
@@ -274,7 +342,7 @@
         <li>06.01–07.01 — выходные</li>
         <li>08.01–10.01 — рабочие дни*</li>
       </ul>
-      <p class="note">* состав смен определяет старший территории.</p>
+      <p class="note">* состав смен ограниченный.</p>
     </article>
 
     <!-- Томилино -->
@@ -284,19 +352,19 @@
         <span class="plate-tag mix">Работают: 29.12, 05–10.01</span>
       </div>
       <div class="chip-row">
-        <span class="chip work" title="29.12 — рабочий день*">29.12</span>
+        <span class="chip work" title="29.12 — рабочий день, состав смен ограниченный">29.12</span>
         <span class="chip off" title="30.12 — выходной">30.12</span>
         <span class="chip off" title="31.12 — выходной">31.12</span>
         <span class="chip off" title="01.01 — выходной">01.01</span>
         <span class="chip off" title="02.01 — выходной">02.01</span>
         <span class="chip off" title="03.01 — выходной">03.01</span>
         <span class="chip off" title="04.01 — выходной">04.01</span>
-        <span class="chip work" title="05.01 — рабочий день*">05.01</span>
-        <span class="chip work" title="06.01 — рабочий день*">06.01</span>
-        <span class="chip work" title="07.01 — рабочий день*">07.01</span>
-        <span class="chip work" title="08.01 — рабочий день*">08.01</span>
-        <span class="chip work" title="09.01 — рабочий день*">09.01</span>
-        <span class="chip work" title="10.01 — рабочий день*">10.01</span>
+        <span class="chip work" title="05.01 — рабочий день, состав смен ограниченный">05.01</span>
+        <span class="chip work" title="06.01 — рабочий день, состав смен ограниченный">06.01</span>
+        <span class="chip work" title="07.01 — рабочий день, состав смен ограниченный">07.01</span>
+        <span class="chip work" title="08.01 — рабочий день, состав смен ограниченный">08.01</span>
+        <span class="chip work" title="09.01 — рабочий день, состав смен ограниченный">09.01</span>
+        <span class="chip work" title="10.01 — рабочий день, состав смен ограниченный">10.01</span>
         <span class="chip na" title="11.01 — не указано">11.01</span>
       </div>
       <ul>
@@ -304,7 +372,7 @@
         <li>30.12–04.01 — выходные</li>
         <li>05.01–10.01 — рабочие дни*</li>
       </ul>
-      <p class="note">* состав смен определяет старший территории.</p>
+      <p class="note">* состав смен ограниченный.</p>
     </article>
 
     <!-- Люберцы Мегалайт / JTC Октябрьский -->
@@ -315,18 +383,18 @@
       </div>
       <div class="chip-row">
         <span class="chip na" title="29.12 — не указано">29.12</span>
-        <span class="chip work" title="30.12 — рабочий день*">30.12</span>
+        <span class="chip work" title="30.12 — рабочий день, состав смен ограниченный">30.12</span>
         <span class="chip off" title="31.12 — выходной">31.12</span>
         <span class="chip off" title="01.01 — выходной">01.01</span>
         <span class="chip off" title="02.01 — выходной">02.01</span>
         <span class="chip off" title="03.01 — выходной">03.01</span>
         <span class="chip off" title="04.01 — выходной">04.01</span>
-        <span class="chip work" title="05.01 — рабочий день*">05.01</span>
-        <span class="chip work" title="06.01 — рабочий день*">06.01</span>
-        <span class="chip work" title="07.01 — рабочий день*">07.01</span>
-        <span class="chip work" title="08.01 — рабочий день*">08.01</span>
-        <span class="chip work" title="09.01 — рабочий день*">09.01</span>
-        <span class="chip work" title="10.01 — рабочий день*">10.01</span>
+        <span class="chip work" title="05.01 — рабочий день, состав смен ограниченный">05.01</span>
+        <span class="chip work" title="06.01 — рабочий день, состав смен ограниченный">06.01</span>
+        <span class="chip work" title="07.01 — рабочий день, состав смен ограниченный">07.01</span>
+        <span class="chip work" title="08.01 — рабочий день, состав смен ограниченный">08.01</span>
+        <span class="chip work" title="09.01 — рабочий день, состав смен ограниченный">09.01</span>
+        <span class="chip work" title="10.01 — рабочий день, состав смен ограниченный">10.01</span>
         <span class="chip na" title="11.01 — не указано">11.01</span>
       </div>
       <ul>
@@ -334,7 +402,7 @@
         <li>31.12–04.01 — выходные</li>
         <li>05.01–10.01 — рабочие дни*</li>
       </ul>
-      <p class="note">* состав смен определяет старший территории.</p>
+      <p class="note">* состав смен ограниченный.</p>
     </article>
 
     <!-- Варшавка и остальные -->
@@ -369,7 +437,7 @@
 
   <footer>
     Источник: сообщение «График работы оптовых складов в период с 29 декабря по 11 января».
-    Даты, отсутствующие в исходном сообщении, обозначены «—» / серым чипом.
+    Даты, отсутствующие в исходном сообщении, обозначены «—».
   </footer>
 </div>
 </body>
