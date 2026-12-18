@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>График курьерских служб · 29.12.2026 — 11.01.2027</title>
+<style>
+  :root{
+    --bg:#f6f7f9;
+    --card:#ffffff;
+    --line:#e3e6ea;
+    --txt:#1c2430;
+    --mut:#6b7785;
+    --work:#0f7b3f;
+    --work-bg:#e9f7ef;
+    --off:#c8102e;
+    --off-bg:#fdecef;
+    --normal:#1f5f99;
+    --normal-bg:#eaf3fb;
+    --na:#8a94a0;
+    --na-bg:#f1f3f5;
+    --ev:#a15c00;
+    --ev-bg:#fff4e0;
+    --ev-bd:#f3d9a8;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--txt);
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 16px 64px}
+  h1{font-size:30px;line-height:1.2;margin:0 0 6px}
+  h2{font-size:22px;margin:34px 0 12px}
+  .sub{color:var(--mut);margin:0 0 22px;font-size:15px}
+
+  /* ---------- навигация ---------- */
+  .topnav{display:flex;gap:8px;margin:0 0 20px;flex-wrap:wrap}
+  .navbtn{
+    display:inline-block;padding:9px 16px;border-radius:10px;
+    background:var(--card);border:1px solid var(--line);
+    color:var(--txt);text-decoration:none;font-weight:600;font-size:14px;
+  }
+  .navbtn:hover{border-color:#c9d2dc}
+  .navbtn.active{background:var(--txt);color:#fff;border-color:var(--txt)}
+
+  /* ---------- легенда ---------- */
+  .legend{
+    display:flex;flex-wrap:wrap;gap:8px 14px;
+    margin:0 0 18px;padding:12px 14px;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    font-size:13px;color:var(--mut);
+  }
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .dot.ev{background:var(--ev)}
+  .dot.work{background:var(--work)}
+  .dot.off{background:var(--off)}
+  .dot.na{background:var(--na)}
+
+  /* ---------- компактная таблица ---------- */
+  .tablewrap{
+    overflow-x:auto;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    box-shadow:0 2px 10px rgba(20,30,50,.04);
+  }
+  table{
+    border-collapse:collapse;
+    width:100%;
+    min-width:0;
+    table-layout:fixed;
+    font-size:11px;
+  }
+  th,td{
+    padding:6px 4px;
+    border-bottom:1px solid var(--line);
+    text-align:center;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  thead th{
+    position:sticky;top:0;z-index:2;
+    background:#f0f2f5;
+    font-weight:650;
+    font-size:11px;
+    line-height:1.15;
+  }
+  th:first-child,td:first-child{
+    text-align:left;
+    position:sticky;left:0;z-index:1;
+    background:var(--card);
+    font-weight:650;
+    white-space:normal;
+    overflow:visible;
+    padding-left:10px;
+    width:22%;
+  }
+  thead th:first-child{z-index:3;background:#f0f2f5;width:22%}
+  tbody tr:last-child td{border-bottom:0}
+
+  .d{display:block;font-size:12px;font-weight:650}
+  .m{display:block;font-size:9px;font-weight:500;color:var(--mut);text-transform:lowercase}
+
+  .ev{color:var(--ev);background:var(--ev-bg);font-weight:600}
+  .work{color:var(--work);background:var(--work-bg);font-weight:600}
+  .off{color:var(--off);background:var(--off-bg);font-weight:600}
+  .normal{color:var(--normal);background:var(--normal-bg);font-weight:600}
+  .na{color:var(--na);background:var(--na-bg)}
+
+  /* ---------- плашки ---------- */
+  .plates-grid{
+    display:grid;
+    gap:16px;
+    grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+  }
+  .plate{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:16px 16px 14px;
+    box-shadow:0 2px 10px rgba(20,30,50,.03);
+    display:flex;flex-direction:column;
+  }
+  .plate.wide{grid-column:1/-1}
+  .plate-head{
+    display:flex;flex-wrap:wrap;align-items:baseline;
+    justify-content:space-between;gap:8px;margin-bottom:12px;
+  }
+  .plate-head h3{margin:0;font-size:17px;line-height:1.25}
+  .plate-tag{
+    font-size:12px;font-weight:650;
+    padding:4px 9px;border-radius:999px;
+    white-space:nowrap;
+    background:var(--normal-bg);color:var(--normal);
+  }
+  .plate-tag.off{background:var(--off-bg);color:var(--off)}
+  .plate-tag.ev{background:var(--ev-bg);color:var(--ev)}
+
+  .chip-row{
+    display:flex;flex-wrap:wrap;gap:5px;
+    margin:0 0 12px;
+  }
+  .chip{
+    font-size:12px;font-weight:650;
+    padding:5px 8px;border-radius:8px;
+    line-height:1;letter-spacing:.2px;
+  }
+  .chip.ev{background:var(--ev-bg);color:var(--ev);border:1px solid var(--ev-bd)}
+  .chip.work{background:var(--work-bg);color:var(--work);border:1px solid #cde9d8}
+  .chip.off{background:var(--off-bg);color:var(--off);border:1px solid #f6cfd7}
+  .chip.normal{background:var(--normal-bg);color:var(--normal);border:1px solid #cfe2f3}
+  .chip.na{background:var(--na-bg);color:var(--na);border:1px dashed #cfd6de}
+
+  .plate ul{margin:0;padding-left:18px;font-size:14px}
+  .plate li{margin:3px 0}
+  .plate .note{color:var(--mut);font-size:13px;margin:10px 0 0}
+
+  /* подразделы внутри широкой плашки Яндекса */
+  .subsec{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line)}
+  .subsec:first-of-type{margin-top:0;padding-top:0;border-top:0}
+  .subsec h4{margin:0 0 8px;font-size:14px;font-weight:650;color:var(--txt)}
+  .subsec ul{font-size:13.5px}
+
+  footer{margin-top:28px;color:var(--mut);font-size:13px}
+
+  @media (max-width:640px){
+    h1{font-size:24px}
+    h2{font-size:19px}
+    .wrap{padding-top:20px}
+    .plates-grid{grid-template-columns:1fr}
+    th:first-child,td:first-child,thead th:first-child{width:30%}
+    table{font-size:10.5px}
+    th,td{padding:5px 2px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="topnav">
+    <a class="navbtn" href="index.html">Склады</a>
+    <a class="navbtn active" href="couriers.html">Курьерские службы</a>
+  </nav>
+
+  <h1>График курьерских служб</h1>
+  <p class="sub">Новый год · 29.12.2026 — 11.01.2027</p>
+
+  <div class="legend">
+    <span><i class="dot ev"></i> Ключевая дата / событие</span>
+    <span><i class="dot work"></i> Работа в обычном режиме</span>
+    <span><i class="dot off"></i> Не работает / забор не осуществляется</span>
+    <span><i class="dot na"></i> — в сообщении не указано</span>
+  </div>
+
+  <!-- ================= СВОДНАЯ ТАБЛИЦА ================= -->
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Служба / направление</th>
+          <th><span class="d">30</span><span class="m">дек</span></th>
+          <th><span class="d">31</span><span class="m">дек</span></th>
+          <th><span class="d">01</span><span class="m">янв</span></th>
+          <th><span class="d">02</span><span class="m">янв</span></th>
+          <th><span class="d">04</span><span class="m">янв</span></th>
+          <th><span class="d">06</span><span class="m">янв</span></th>
+          <th><span class="d">07</span><span class="m">янв</span></th>
+          <th><span class="d">11</span><span class="m">янв</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>КС Далли</td>
+          <td class="ev" title="последний забор в этом году">посл. забор</td>
+          <td class="ev" title="работают на доставку по Москве до 16:00">до 16:00</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+          <td class="work" title="возвращаются к работе и заборам">возврат к работе</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+        </tr>
+        <tr>
+          <td>КС 5Пост</td>
+          <td class="na">—</td>
+          <td class="off" title="забор заказов со склада не осуществляется">забор нет</td>
+          <td class="off" title="забор заказов со склада не осуществляется">забор нет</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+          <td class="work" title="возвраты в стандартном графике">возвраты по графику</td>
+        </tr>
+        <tr>
+          <td>Магнит Пост</td>
+          <td class="ev" title="последний забор">посл. забор</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+          <td class="ev" title="первый забор в новом году">первый забор</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+        </tr>
+        <tr>
+          <td>Яндекс · курьерский забор</td>
+          <td class="ev" title="последний день в этом году">посл. день</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+          <td class="ev" title="первый день приёма отгрузок в новом году">первый день</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+        </tr>
+        <tr>
+          <td>Яндекс · самопривоз / возврат со склада</td>
+          <td class="na">—</td>
+          <td class="ev" title="до 18:30">до 18:30</td>
+          <td class="ev" title="с 12:00">с 12:00</td>
+          <td class="work" title="обычный режим">обычный</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+        </tr>
+        <tr>
+          <td>Яндекс · ЕВСЦ</td>
+          <td class="ev" title="последняя приёмка до 20:00">приёмка до 20:00</td>
+          <td class="off" title="вход закрыт">вход закрыт</td>
+          <td class="off" title="вход закрыт">вход закрыт</td>
+          <td class="work" title="возобновление работы с 08:00">с 08:00</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+        </tr>
+        <tr>
+          <td>Яндекс · ПВЗ</td>
+          <td class="na">—</td>
+          <td class="ev" title="до 19:00">до 19:00</td>
+          <td class="off" title="нерабочий день">нерабочий</td>
+          <td class="work" title="обычный режим">обычный</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+          <td class="ev" title="до 20:00">до 20:00</td>
+          <td class="na">—</td>
+        </tr>
+        <tr>
+          <td>Яндекс · доставка до двери</td>
+          <td class="na">—</td>
+          <td class="ev" title="до 16:00">до 16:00</td>
+          <td class="off" title="нерабочий день">нерабочий</td>
+          <td class="work" title="обычный режим">обычный</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+        </tr>
+        <tr>
+          <td>Яндекс · возврат курьером на склады</td>
+          <td class="ev" title="последний день доставки возвратов на склады клиентов">посл. день</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+          <td class="ev" title="первый день, когда возвраты можно забрать на сортировочных центрах">забор на СЦ</td>
+          <td class="ev" title="для клиентов, подтвердивших готовность приёма в праздники">для подтвердивших</td>
+          <td class="na">—</td>
+          <td class="na">—</td>
+          <td class="work" title="возврат в обычном режиме для всех клиентов">обычный для всех</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Детали по службам</h2>
+
+  <div class="plates-grid">
+
+    <!-- КС Далли -->
+    <article class="plate">
+      <div class="plate-head">
+        <h3>КС Далли</h3>
+        <span class="plate-tag ev">С 04.01 — возврат к работе</span>
+      </div>
+      <div class="chip-row">
+        <span class="chip ev" title="последний забор в этом году">30.12 · посл. забор</span>
+        <span class="chip ev" title="работают на доставку по Москве до 16:00">31.12 · до 16:00</span>
+        <span class="chip work" title="возвращаются к работе и заборам">04.01 · возврат</span>
+      </div>
+      <ul>
+        <li>30.12.26 — последний забор в этом году</li>
+        <li>31.12.26 — работают на доставку по Москве до 16:00</li>
+        <li>с 04.01.27 — возвращаются к работе и заборам</li>
+      </ul>
+    </article>
+
+    <!-- КС 5Пост -->
+    <article class="plate">
+      <div class="plate-head">
+        <h3>КС 5Пост</h3>
+        <span class="plate-tag">С 11.01 — возвраты в стандартном графике</span>
+      </div>
+      <div class="chip-row">
+        <span class="chip off" title="забор заказов со склада не осуществляется">31.12 · забор нет</span>
+        <span class="chip off" title="забор заказов со склада не осуществляется">01.01 · забор нет</span>
+        <span class="chip work" title="возвраты в стандартном графике">11.01 · возвраты по графику</span>
+      </div>
+      <ul>
+        <li>31.12.26 и 01.01.27 — забор заказов со склада не осуществляется</li>
+        <li>с 11.01.27 — возвраты в стандартном графике, если иное не согласовано</li>
+        <li>в остальные дни — можем назначить заборы и возвраты; ждут от нас графика</li>
+      </ul>
+    </article>
+
+    <!-- Магнит Пост -->
+    <article class="plate">
+      <div class="plate-head">
+        <h3>Магнит Пост</h3>
+        <span class="plate-tag ev">30.12 → 06.01</span>
+      </div>
+      <div class="chip-row">
+        <span class="chip ev" title="последний забор">30.12 · посл. забор</span>
+        <span class="chip ev" title="первый забор в новом году">06.01 · первый забор</span>
+      </div>
+      <ul>
+        <li>последний забор — 30.12.26</li>
+        <li>первый забор в новом году — 06.01.27</li>
+      </ul>
+    </article>
+
+    <!-- Яндекс (широкая плашка) -->
+    <article class="plate wide">
+      <div class="plate-head">
+        <h3>Яндекс</h3>
+        <span class="plate-tag">Курьер приезжает в Томилино, он же привозит возвраты</span>
+      </div>
+
+      <div class="subsec">
+        <h4>Курьерский забор</h4>
+        <div class="chip-row">
+          <span class="chip ev" title="последний день в этом году">30.12 · посл. день</span>
+          <span class="chip ev" title="первый день приёма отгрузок в новом году">02.01 · первый день</span>
+        </div>
+        <ul>
+          <li>30.12 — последний день в этом году</li>
+          <li>02.01 — первый день приёма отгрузок в новом году</li>
+        </ul>
+      </div>
+
+      <div class="subsec">
+        <h4>Самопривоз на склады</h4>
+        <div class="chip-row">
+          <span class="chip ev" title="до 18:30">31.12 · до 18:30</span>
+          <span class="chip ev" title="с 12:00">01.01 · с 12:00</span>
+          <span class="chip work" title="обычный режим">02.01 · обычный</span>
+        </div>
+      </div>
+
+      <div class="subsec">
+        <h4>Получение возврата со склада</h4>
+        <div class="chip-row">
+          <span class="chip ev" title="до 18:30">31.12 · до 18:30</span>
+          <span class="chip ev" title="с 12:00">01.01 · с 12:00</span>
+          <span class="chip work" title="обычный режим">02.01 · обычный</span>
+        </div>
+      </div>
+
+      <div class="subsec">
+        <h4>Забор с ЕВСЦ</h4>
+        <div class="chip-row">
+          <span class="chip ev" title="последняя приёмка до 20:00">30.12 · приёмка до 20:00</span>
+          <span class="chip off" title="вход закрыт с 31.12.2026 по 01.01.2027 включительно">31.12–01.01 · вход закрыт</span>
+          <span class="chip work" title="возобновление работы с 08:00">02.01 · с 08:00</span>
+        </div>
+        <ul>
+          <li>вход закрыт с 31.12.2026 по 01.01.2027 включительно</li>
+          <li>последняя приёмка — 30.12.2026 до 20:00</li>
+          <li>возобновление работы — 02.01.2027 с 08:00</li>
+        </ul>
+      </div>
+
+      <div class="subsec">
+        <h4>Работа ПВЗ</h4>
+        <div class="chip-row">
+          <span class="chip ev" title="до 19:00">31.12 · до 19:00</span>
+          <span class="chip off" title="нерабочий день">01.01 · нерабочий</span>
+          <span class="chip work" title="обычный режим">02.01 · обычный</span>
+          <span class="chip ev" title="до 20:00">07.01 · до 20:00</span>
+        </div>
+      </div>
+
+      <div class="subsec">
+        <h4>Курьерская доставка до двери</h4>
+        <div class="chip-row">
+          <span class="chip ev" title="до 16:00">31.12 · до 16:00</span>
+          <span class="chip off" title="нерабочий день">01.01 · нерабочий</span>
+          <span class="chip work" title="обычный режим">02.01 · обычный</span>
+        </div>
+      </div>
+
+      <div class="subsec">
+        <h4>Возврат заказов курьером на склады</h4>
+        <div class="chip-row">
+          <span class="chip ev" title="последний день доставки возвратов на склады клиентов">30.12 · посл. день</span>
+          <span class="chip ev" title="первый день, когда возвраты можно забрать на сортировочных центрах">02.01 · забор на СЦ</span>
+          <span class="chip ev" title="для клиентов, подтвердивших готовность приёма в праздники">04.01 · для подтвердивших</span>
+          <span class="chip work" title="возврат в обычном режиме для всех клиентов">11.01 · обычный для всех</span>
+        </div>
+        <ul>
+          <li>30.12 — последний день перед праздниками, когда курьеры доставляют возвраты на склады клиентов</li>
+          <li>02.01 — первый день в новом году, когда возвраты можно забрать на сортировочных центрах</li>
+          <li>04.01 — возобновляется возврат курьером для клиентов, подтвердивших готовность приёма в праздники</li>
+          <li>11.01 — возврат возобновляется в обычном режиме для всех клиентов</li>
+        </ul>
+        <p class="note">
+          Условие по возвратам 04–11.01: клиенту нужно сообщить об этом и указать рабочий график
+          через форму опроса о работе в праздничные дни до 25 декабря. Если форму не заполнить —
+          курьер не привезёт возвраты даже при наличии заявок на забор. Если возвраты в праздники
+          не нужны — форму заполнять не нужно.
+        </p>
+      </div>
+    </article>
+
+  </div>
+
+  <footer>
+    Источник: сообщения курьерских служб. Данные по СДЭК, ПЭК, ТопДеливери и Почте России
+    уточняются — будут добавлены после получения сообщений.
+  </footer>
+</div>
+</body>
+</html>
