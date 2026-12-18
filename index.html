@@ -32,6 +32,16 @@
   h2{font-size:22px;margin:34px 0 12px}
   .sub{color:var(--mut);margin:0 0 22px;font-size:15px}
 
+  /* ---------- навигация ---------- */
+  .topnav{display:flex;gap:8px;margin:0 0 20px;flex-wrap:wrap}
+  .navbtn{
+    display:inline-block;padding:9px 16px;border-radius:10px;
+    background:var(--card);border:1px solid var(--line);
+    color:var(--txt);text-decoration:none;font-weight:600;font-size:14px;
+  }
+  .navbtn:hover{border-color:#c9d2dc}
+  .navbtn.active{background:var(--txt);color:#fff;border-color:var(--txt)}
+
   /* ---------- легенда ---------- */
   .legend{
     display:flex;flex-wrap:wrap;gap:8px 14px;
@@ -157,6 +167,12 @@
 </head>
 <body>
 <div class="wrap">
+
+  <nav class="topnav">
+    <a class="navbtn active" href="index.html">Склады</a>
+    <a class="navbtn" href="couriers.html">Курьерские службы</a>
+  </nav>
+
   <h1>График работы оптовых складов</h1>
   <p class="sub">Период: 29.12.2026 — 11.01.2027 · сводная таблица и плашки по территориям</p>
 
