@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Отгрузка на маркетплейсы · 29.12.2026 — 11.01.2027</title>
+<style>
+  :root{
+    --bg:#f6f7f9;
+    --card:#ffffff;
+    --line:#e3e6ea;
+    --txt:#1c2430;
+    --mut:#6b7785;
+    --work:#0f7b3f;
+    --work-bg:#e9f7ef;
+    --off:#c8102e;
+    --off-bg:#fdecef;
+    --normal:#1f5f99;
+    --normal-bg:#eaf3fb;
+    --na:#8a94a0;
+    --na-bg:#f1f3f5;
+    --oz:#005bff;
+    --oz-bg:#e8f0ff;
+    --oz-bd:#c7d8ff;
+    --wb:#cb11ab;
+    --wb-bg:#fbe9f7;
+    --wb-bd:#f0c7e6;
+    --ym:#d4380d;
+    --ym-bg:#ffefe8;
+    --ym-bd:#f7d0bd;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--txt);
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 16px 64px}
+  h1{font-size:30px;line-height:1.2;margin:0 0 6px}
+  h2{font-size:22px;margin:34px 0 12px}
+  .sub{color:var(--mut);margin:0 0 22px;font-size:15px}
+
+  /* ---------- навигация ---------- */
+  .topnav{display:flex;gap:8px;margin:0 0 20px;flex-wrap:wrap}
+  .navbtn{
+    display:inline-block;padding:9px 16px;border-radius:10px;
+    background:var(--card);border:1px solid var(--line);
+    color:var(--txt);text-decoration:none;font-weight:600;font-size:14px;
+  }
+  .navbtn:hover{border-color:#c9d2dc}
+  .navbtn.active{background:var(--txt);color:#fff;border-color:var(--txt)}
+
+  /* ---------- легенда ---------- */
+  .legend{
+    display:flex;flex-wrap:wrap;gap:8px 14px;
+    margin:0 0 18px;padding:12px 14px;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    font-size:13px;color:var(--mut);
+  }
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .dot.work{background:var(--work)}
+  .dot.off{background:var(--off)}
+  .dot.na{background:var(--na)}
+
+  /* ---------- блок платформы ---------- */
+  .plat-block{margin:0 0 26px}
+  .plat-head{
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+    margin:0 0 8px;
+  }
+  .plat-badge{
+    display:inline-block;
+    font-size:13px;font-weight:700;
+    padding:5px 12px;border-radius:999px;
+    line-height:1.2;
+  }
+  .plat-badge.oz{background:var(--oz-bg);color:var(--oz);border:1px solid var(--oz-bd)}
+  .plat-badge.wb{background:var(--wb-bg);color:var(--wb);border:1px solid var(--wb-bd)}
+  .plat-badge.ym{background:var(--ym-bg);color:var(--ym);border:1px solid var(--ym-bd)}
+  .plat-sub{color:var(--mut);font-size:13px}
+
+  /* ---------- компактная таблица ---------- */
+  .tablewrap{
+    overflow-x:auto;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    box-shadow:0 2px 10px rgba(20,30,50,.04);
+  }
+  table{
+    border-collapse:collapse;
+    width:100%;
+    min-width:0;
+    table-layout:fixed;
+    font-size:11px;
+  }
+  th,td{
+    padding:6px 3px;
+    border-bottom:1px solid var(--line);
+    text-align:center;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  thead th{
+    position:sticky;top:0;z-index:2;
+    background:#f0f2f5;
+    font-weight:650;
+    font-size:10.5px;
+    line-height:1.15;
+  }
+  th:first-child,td:first-child{
+    text-align:left;
+    position:sticky;left:0;z-index:1;
+    background:var(--card);
+    font-weight:650;
+    white-space:normal;
+    overflow:visible;
+    padding-left:10px;
+    width:22%;
+  }
+  thead th:first-child{z-index:3;background:#f0f2f5;width:22%}
+  tbody tr:last-child td{border-bottom:0}
+
+  .d{display:block;font-size:11.5px;font-weight:650}
+  .m{display:block;font-size:9px;font-weight:500;color:var(--mut);text-transform:lowercase}
+
+  .work{color:var(--work);background:var(--work-bg);font-weight:600}
+  .off{color:var(--off);background:var(--off-bg);font-weight:600}
+  .na{color:var(--na);background:var(--na-bg)}
+
+  .notes{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:12px 14px;font-size:13px;color:var(--mut);margin:18px 0 0;
+  }
+  .notes p{margin:4px 0}
+
+  footer{margin-top:28px;color:var(--mut);font-size:13px}
+
+  @media (max-width:640px){
+    h1{font-size:24px}
+    h2{font-size:19px}
+    .wrap{padding-top:20px}
+    th:first-child,td:first-child,thead th:first-child{width:30%}
+    table{font-size:10px}
+    th,td{padding:5px 2px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="topnav">
+    <a class="navbtn" href="index.html">Склады</a>
+    <a class="navbtn" href="couriers.html">Курьерские службы</a>
+    <a class="navbtn active" href="marketplaces.html">Маркетплейсы</a>
+  </nav>
+
+  <h1>Отгрузка на маркетплейсы</h1>
+  <p class="sub">Новый год · 29.12.2026 — 11.01.2027 · дни отгрузки по графику работы складов</p>
+
+  <div class="legend">
+    <span><i class="dot work"></i> Отгр — отгрузка (склад работает)</span>
+    <span><i class="dot off"></i> Вых — склад не работает, отгрузки нет</span>
+    <span><i class="dot na"></i> — в графике склада не указано</span>
+    <span>* состав смен ограниченный</span>
+  </div>
+
+  <!-- ================= OZON ================= -->
+  <div class="plat-block">
+    <div class="plat-head">
+      <span class="plat-badge oz">Ozon</span>
+      <span class="plat-sub">Площадки: Кетчерская, Машково, Марусино, Томилино, Котельники</span>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Площадка</th>
+            <th><span class="d">29</span><span class="m">дек</span></th>
+            <th><span class="d">30</span><span class="m">дек</span></th>
+            <th><span class="d">31</span><span class="m">дек</span></th>
+            <th><span class="d">01</span><span class="m">янв</span></th>
+            <th><span class="d">02</span><span class="m">янв</span></th>
+            <th><span class="d">03</span><span class="m">янв</span></th>
+            <th><span class="d">04</span><span class="m">янв</span></th>
+            <th><span class="d">05</span><span class="m">янв</span></th>
+            <th><span class="d">06</span><span class="m">янв</span></th>
+            <th><span class="d">07</span><span class="m">янв</span></th>
+            <th><span class="d">08</span><span class="m">янв</span></th>
+            <th><span class="d">09</span><span class="m">янв</span></th>
+            <th><span class="d">10</span><span class="m">янв</span></th>
+            <th><span class="d">11</span><span class="m">янв</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Кетчерская</td>
+            <td class="na">—</td>
+            <td class="na">—</td>
+            <td class="work" title="рабочий день">Отгр</td>
+            <td class="off" title="выходной">Вых</td>
+            <td class="work" title="обычный режим">Отгр</td>
+            <td class="work" title="обычный режим">Отгр</td>
+            <td class="work" title="обычный режим">Отгр</td>
+            <td class="work" title="обычный режим">Отгр</td>
+            <td class="work" title="обычный режим">Отгр</td>
+            <td class="work" title="обычный режим">Отгр</td>
+            <td class="work" title="обычный режим">Отгр</td>
+            <td class="work" title="обычный режим">Отгр</td>
+            <td class="work" title="обычный режим">Отгр</td>
+            <td class="work" title="обычный режим">Отгр</td>
+          </tr>
+          <tr>
+            <td>Машково и Марусино</td>
+            <td class="na">—</td>
+            <td class="work" title="рабочий день, состав смен ограниченный">Отгр*</td>
+            <td class="off" title="выходной">Вых</td>
+            <td class="off" title="выходной">Вых</td>
+            <td class="off" title="выходной">Вых</td>
+            <td class="off" title="выходной">Вых</td>
+            <td class="work" title="рабочий день, состав смен ограниченный">Отгр*</td>
+            <td class="work" title="рабочий день, состав смен ограниченный">Отгр*</td>
+            <td class="off" title="выходной">Вых</td>
+            <td class="off" title="выходной">Вых</td>
+            <td class="work" title="рабочий день, состав смен ограниченный">Отгр*</td>
+            <td class="work" title="рабочий день, состав смен ограниченный">Отгр*</td>
+            <td class="work" title="рабочий день, состав смен ограниченный">Отгр*</td>
+            <td class="na">—</td>
+          </tr>
+          <tr>
+            <td>Томилино</td>
+            <td class="work" title="рабочий день, состав смен ограниченный">Отгр*</td>
+            <td class="off" title="выходной">Вых</td>
+            <td class="off" title="выходной">Вых</td>
+            <td class="off" title="выходной">Вых</td>
+            <td class="off" title="выходной">Вых</td>
+            <td class="off" title="выходной">Вых</td>
+            <td class="off" title="выходной">Вых</td>
+            <td class="work" title="рабочий день, состав смен ограниченный">Отгр*</td>
+            <td class="work" title="рабочий день, состав смен ограниченный">Отгр*</td>
+            <td class="work" title="рабочий день, состав смен ограниченный">Отгр*</td>
+            <td class="work" title="рабочий день, состав смен ограниченный">Отгр*</td>
+            <td class="work" title="рабочий день, состав смен ограниченный">Отгр*</td>
+            <td class="work" title="рабочий день, состав смен ограниченный">Отгр*</td>
+            <td class="na">—</td>
+          </tr>
+          <tr>
+            <td>Котельники</td>
+            <td class="na">—</td>
+            <td class="na">—</td>
+            <td class="off" title="по правилу «все остальные оптовые территории» — выходной">Вых</td>
+            <td class="off" title="по правилу «все остальные оптовые территории» — выходной">Вых</td>
+            <td class="off" title="по правилу «все остальные оптовые территории» — выходной">Вых</td>
+            <td class="off" title="по правилу «все остальные оптовые территории» — выходной">Вых</td>
+            <td class="off" title="по правилу «все остальные оптовые территории» — выходной">Вых</td>
+            <td class="off" title="по правилу «все остальные оптовые территории» — выходной">Вых</td>
+            <td class="off" title="по правилу «все остальные оптовые территории» — выходной">Вых</td>
+            <td class="off" title="по правилу «все остальные оптовые территории» — выходной">Вых</td>
+            <td class="off" title="по правилу «все остальные оптовые территории» — выходной">Вых</td>
+            <td class="off" title="по правилу «все остальные оптовые территории» — выходной">Вых</td>
+            <td class="off" title="по правилу «все остальные оптовые территории» — выходной">Вых</td>
+            <td class="na">—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ================= WILDBERRIES ================= -->
+  <div class="plat-block">
+    <div class="plat-head">
+      <span class="plat-badge wb">Wildberries</span>
+      <span class="plat-sub">Площадки: Кетчерская, Машково, Марусино, Томилино (без Котельников)</span>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Площадка</th>
+            <th><span class="d">29</span><span class="m">дек</span></th>
+            <th><span class="d">30</span><span class="m">дек</span></th>
+            <th><span class="d">31</span><span class="m">дек</span></th>
+            <th><span class="d">01</span><span class="m">янв</span></th>
+            <th><span class="d">02</span><span class="m">янв</span></th>
+            <th><span class="d">03</span><span class="m">янв</span></th>
+            <th><span class="d">04</span><span class="m">янв</span></th>
+            <th><span class="d">05</span><span class="m">янв</span></th>
+            <th><span class="d">06</span><span class="m">янв</span></th>
+            <th><span class="d">07</span><span class="m">янв</span></th>
+            <th><span class="d">08</span><span class="m">янв</span></th>
+            <th><span class="d">09</span><span class="m">янв</span></th>
+            <th><span class="d">10</span><span class="m">янв</span></th>
+            <th><span class="d">11</span><span class="m">янв</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Кетчерская</td>
+            <td class="na">—</td>
+            <td class="na">—</td>
+            <td class="work" title="рабочий день">Отгр</td>
+            <td class="off" title="выходной">Вых</td>
+            <td class="work" title="обычный режим">Отгр</td>
+            <td class="work" title="обычный режим">Отгр</td>
+            <td class="work" title="обычный режим">Отгр</td>
+            <td class="work" title="обычный режим">Отгр</td>
+            <td class="work" title="обычный режим">Отгр</td>
+            <td class="work" title="обычный режим">Отгр</td>
+            <td class="work" title="обычный режим">Отгр</td>
+            <td class="work" title="обычный режим">Отгр</td>
+            <td class="work" title="обычный режим">Отгр</td>
+            <td class="work" title="обычный режим">Отгр</td>
+          </tr>
+          <tr>
+            <td>Машково и Марусино</td>
+            <td class="na">—</td>
+            <td class="work" title="рабочий день, состав смен ограниченный">Отгр*</td>
+            <td class="off" title="выходной">Вых</td>
+            <td class="off" title="выходной">Вых</td>
+            <td class="off" title="выходной">Вых</td>
+            <td class="off" title="выходной">Вых</td>
+            <td class="work" title="рабочий день, состав смен ограниченный">Отгр*</td>
+            <td class="work" title="рабочий день, состав смен ограниченный">Отгр*</td>
+            <td class="off" title="выходной">Вых</td>
+            <td class="off" title="выходной">Вых</td>
+            <td class="work" title="рабочий день, состав смен ограниченный">Отгр*</td>
+            <td class="work" title="рабочий день, состав смен ограниченный">Отгр*</td>
+            <td class="work" title="рабочий день, состав смен ограниченный">Отгр*</td>
+            <td class="na">—</td>
+          </tr>
+          <tr>
+            <td>Томилино</td>
+            <td class="work" title="рабочий день, состав смен ограниченный">Отгр*</td>
+            <td class="off" title="выходной">Вых</td>
+            <td class="off" title="выходной">Вых</td>
+            <td class="off" title="выходной">Вых</td>
+            <td class="off" title="выходной">Вых</td>
+            <td class="off" title="выходной">Вых</td>
+            <td class="off" title="выходной">Вых</td>
+            <td class="work" title="рабочий день, состав смен ограниченный">Отгр*</td>
+            <td class="work" title="рабочий день, состав смен ограниченный">Отгр*</td>
+            <td class="work" title="рабочий день, состав смен ограниченный">Отгр*</td>
+            <td class="work" title="рабочий день, состав смен ограниченный">Отгр*</td>
+            <td class="work" title="рабочий день, состав смен ограниченный">Отгр*</td>
+            <td class="work" title="рабочий день, состав смен ограниченный">Отгр*</td>
+            <td class="na">—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ================= ЯНДЕКС МАРКЕТ ================= -->
+  <div class="plat-block">
+    <div class="plat-head">
+      <span class="plat-badge ym">Яндекс Маркет</span>
+      <span class="plat-sub">Площадки: Кетчерская, Котельники</span>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Площадка</th>
+            <th><span class="d">29</span><span class="m">дек</span></th>
+            <th><span class="d">30</span><span class="m">дек</span></th>
+            <th><span class="d">31</span><span class="m">дек</span></th>
+            <th><span class="d">01</span><span class="m">янв</span></th>
+            <th><span class="d">02</span><span class="m">янв</span></th>
+            <th><span class="d">03</span><span class="m">янв</span></th>
+            <th><span class="d">04</span><span class="m">янв</span></th>
+            <th><span class="d">05</span><span class="m">янв</span></th>
+            <th><span class="d">06</span><span class="m">янв</span></th>
+            <th><span class="d">07</span><span class="m">янв</span></th>
+            <th><span class="d">08</span><span class="m">янв</span></th>
+            <th><span class="d">09</span><span class="m">янв</span></th>
+            <th><span class="d">10</span><span class="m">янв</span></th>
+            <th><span class="d">11</span><span class="m">янв</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Кетчерская</td>
+            <td class="na">—</td>
+            <td class="na">—</td>
+            <td class="work" title="рабочий день">Отгр</td>
+            <td class="off" title="выходной">Вых</td>
+            <td class="work" title="обычный режим">Отгр</td>
+            <td class="work" title="обычный режим">Отгр</td>
+            <td class="work" title="обычный режим">Отгр</td>
+            <td class="work" title="обычный режим">Отгр</td>
+            <td class="work" title="обычный режим">Отгр</td>
+            <td class="work" title="обычный режим">Отгр</td>
+            <td class="work" title="обычный режим">Отгр</td>
+            <td class="work" title="обычный режим">Отгр</td>
+            <td class="work" title="обычный режим">Отгр</td>
+            <td class="work" title="обычный режим">Отгр</td>
+          </tr>
+          <tr>
+            <td>Котельники</td>
+            <td class="na">—</td>
+            <td class="na">—</td>
+            <td class="off" title="по правилу «все остальные оптовые территории» — выходной">Вых</td>
+            <td class="off" title="по правилу «все остальные оптовые территории» — выходной">Вых</td>
+            <td class="off" title="по правилу «все остальные оптовые территории» — выходной">Вых</td>
+            <td class="off" title="по правилу «все остальные оптовые территории» — выходной">Вых</td>
+            <td class="off" title="по правилу «все остальные оптовые территории» — выходной">Вых</td>
+            <td class="off" title="по правилу «все остальные оптовые территории» — выходной">Вых</td>
+            <td class="off" title="по правилу «все остальные оптовые территории» — выходной">Вых</td>
+            <td class="off" title="по правилу «все остальные оптовые территории» — выходной">Вых</td>
+            <td class="off" title="по правилу «все остальные оптовые территории» — выходной">Вых</td>
+            <td class="off" title="по правилу «все остальные оптовые территории» — выходной">Вых</td>
+            <td class="off" title="по правилу «все остальные оптовые территории» — выходной">Вых</td>
+            <td class="na">—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="notes">
+    <p><strong>Как читать:</strong> «Отгр» — на площадке рабочий день, отгрузка возможна; «Вых» — склад не работает, отгрузки нет; «—» — дата в графике склада не указана.</p>
+    <p><strong>*</strong> — состав смен ограниченный (действует для Томилино, Машково и Марусино).</p>
+    <p><strong>Котельники</strong> в графике складов отдельно не указаны; отнесены к правилу «Варшавка и все остальные оптовые территории» — выходной с 31.12 по 10.01. Если у Котельников другой график, данные нужно уточнить.</p>
+  </div>
+
+  <footer>
+    Источник: график работы оптовых складов (29.12.2026 — 11.01.2027) и перечень площадок отгрузки на маркетплейсы.
+  </footer>
+</div>
+</body>
+</html>
