@@ -19,6 +19,11 @@
     --normal-bg:#eaf3fb;
     --na:#8a94a0;
     --na-bg:#f1f3f5;
+    --duty:#8a6500;
+    --duty-bg:#fff6cc;
+    --imp-bg:#fff8e8;
+    --imp-bd:#f0d59b;
+    --imp-accent:#c8102e;
   }
   *{box-sizing:border-box}
   body{
@@ -30,7 +35,7 @@
   .wrap{max-width:1180px;margin:0 auto;padding:28px 16px 64px}
   h1{font-size:30px;line-height:1.2;margin:0 0 6px}
   h2{font-size:22px;margin:34px 0 12px}
-  .sub{color:var(--mut);margin:0 0 22px;font-size:15px}
+  .sub{color:var(--mut);margin:0 0 18px;font-size:15px}
 
   /* ---------- навигация ---------- */
   .topnav{display:flex;gap:8px;margin:0 0 20px;flex-wrap:wrap}
@@ -41,6 +46,25 @@
   }
   .navbtn:hover{border-color:#c9d2dc}
   .navbtn.active{background:var(--txt);color:#fff;border-color:var(--txt)}
+
+  /* ---------- блок Важно!! ---------- */
+  .important{
+    background:var(--imp-bg);
+    border:1px solid var(--imp-bd);
+    border-left:5px solid var(--imp-accent);
+    border-radius:12px;
+    padding:14px 16px 12px;
+    margin:0 0 20px;
+  }
+  .important-title{
+    display:flex;align-items:center;gap:8px;
+    font-size:17px;font-weight:750;color:var(--imp-accent);
+    margin:0 0 8px;
+  }
+  .important ul{
+    margin:0;padding-left:20px;font-size:14px;color:var(--txt);
+  }
+  .important li{margin:4px 0}
 
   /* ---------- легенда ---------- */
   .legend{
@@ -105,6 +129,7 @@
   .off{color:var(--off);background:var(--off-bg);font-weight:600}
   .normal{color:var(--normal);background:var(--normal-bg);font-weight:600}
   .na{color:var(--na);background:var(--na-bg)}
+  .duty{color:var(--duty);background:var(--duty-bg);font-weight:650}
 
   /* ---------- плашки ---------- */
   .plates-grid{
@@ -152,6 +177,19 @@
   .plate li{margin:3px 0}
   .plate .note{color:var(--mut);font-size:13px;margin:10px 0 0}
 
+  /* ---------- таблица менеджеров ---------- */
+  .mgr-table th, .mgr-table td{
+    white-space:normal;
+    line-height:1.2;
+  }
+  .mgr-table th:first-child, .mgr-table td:first-child{
+    width:24%;
+  }
+  .mgr-table .wknd-head{
+    background:#f6dfe2;
+    color:#8f1d2c;
+  }
+
   footer{margin-top:28px;color:var(--mut);font-size:13px}
 
   @media (max-width:640px){
@@ -172,10 +210,24 @@
     <a class="navbtn active" href="index.html">Склады</a>
     <a class="navbtn" href="couriers.html">Курьерские службы</a>
     <a class="navbtn" href="marketplaces.html">Маркетплейсы</a>
+    <a class="navbtn" href="#managers">Менеджеры и операторы</a>
   </nav>
 
   <h1>График работы оптовых складов</h1>
   <p class="sub">Период: 29.12.2026 — 11.01.2027 · сводная таблица и плашки по территориям</p>
+
+  <!-- Блок Важно!! -->
+  <section class="important">
+    <div class="important-title">Важно!!</div>
+    <ul>
+      <li>Ниже на страницах справочно представлены графики работы складов, магазинов и служб доставки. Навигация по графикам вверху страницы.</li>
+      <li>Фактически заказы ИМ будут отгружаться в КС и доставку <strong>до 29.12.26 включительно</strong>, и в новом году <strong>с 5.01.27</strong>.</li>
+      <li>Доставка между магазинами в период <strong>с 2.01.27 по 4.01.27 включительно</strong> будет осуществляться через Кетчерскую, в том числе возвраты.</li>
+      <li>Заказы с отгрузкой в регионы в эти дни тоже будут размещаться на Кетчерской.</li>
+      <li>Вывоз для отгрузки будет утром <strong>05.01.27</strong> дополнительным рейсом Кетчерская_Томилино.</li>
+      <li><strong>С 05.01.27</strong> все отгрузки переходят в обычный режим.</li>
+    </ul>
+  </section>
 
   <div class="legend">
     <span><i class="dot work"></i> Раб — рабочий день</span>
@@ -545,8 +597,110 @@
 
   </div>
 
+  <!-- ================= МЕНЕДЖЕРЫ И ОПЕРАТОРЫ ================= -->
+  <h2 id="managers">Менеджеры и операторы</h2>
+
+  <div class="tablewrap">
+    <table class="mgr-table">
+      <thead>
+        <tr>
+          <th rowspan="2">Направление</th>
+          <th><span class="d">ср</span><span class="m">30.12</span></th>
+          <th><span class="d">чт</span><span class="m">31.12</span></th>
+          <th><span class="d">пт</span><span class="m">01.01</span></th>
+          <th class="wknd-head"><span class="d">сб</span><span class="m">02.01</span></th>
+          <th class="wknd-head"><span class="d">вс</span><span class="m">03.01</span></th>
+          <th><span class="d">пн</span><span class="m">04.01</span></th>
+          <th><span class="d">вт</span><span class="m">05.01</span></th>
+          <th><span class="d">ср</span><span class="m">06.01</span></th>
+          <th><span class="d">чт</span><span class="m">07.01</span></th>
+          <th><span class="d">пт</span><span class="m">08.01</span></th>
+          <th class="wknd-head"><span class="d">сб</span><span class="m">09.01</span></th>
+          <th class="wknd-head"><span class="d">вс</span><span class="m">10.01</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Колл-центр операторы</td>
+          <td class="work">рабочий</td>
+          <td class="duty">Дежурные<br>до 19:00</td>
+          <td class="off">выходной</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+        </tr>
+        <tr>
+          <td>Менеджеры по заказам</td>
+          <td class="work">рабочий</td>
+          <td class="duty">Дежурные<br>до 19:00</td>
+          <td class="off">выходной</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+        </tr>
+        <tr>
+          <td>Менеджеры самовывоз Кетчерская</td>
+          <td class="work">рабочий</td>
+          <td class="duty">Дежурные<br>до 18:00</td>
+          <td class="off">выходной</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+        </tr>
+        <tr>
+          <td>Менеджеры самовывоз Звёздная</td>
+          <td class="work">рабочий</td>
+          <td class="duty">Дежурные<br>до 19:00</td>
+          <td class="off">выходной</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+        </tr>
+        <tr>
+          <td>Менеджеры магазинов AVTOCALL</td>
+          <td class="work">рабочий</td>
+          <td class="duty">с 9:00 до<br>18:00</td>
+          <td class="off">выходной</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+          <td class="work">рабочий</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
   <footer>
-    Источник: сообщения о графике работы оптовых складов.
+    Источник: сообщения о графике работы оптовых складов и график менеджеров/операторов.
     Даты, отсутствующие в исходных сообщениях, обозначены «—».
   </footer>
 </div>
